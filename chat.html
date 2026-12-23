@@ -93,7 +93,7 @@ if(COUNTER&&!window.claude){let wait=2000;const h=$('here');h.title='Đếm số
   listen();
   try{s=new WebSocket(COUNTER)}catch{lost();return}
   beat=setInterval(()=>s.readyState===1&&s.send('ping'),50000);
-  s.onmessage=e=>{const n=+e.data;if(over||!Number.isInteger(n)||n<1)return;listen();wait=2000;h.hidden=false;h.textContent=n===1?'Số người đang xem trang này: 1. Chính là bạn đó, cả bọn đang hồi hộp.':'Số người đang xem trang này: '+n.toLocaleString('vi-VN')};
+  s.onmessage=e=>{const n=+e.data;if(over||!Number.isInteger(n)||n<1)return;listen();wait=2000;h.hidden=false;h.textContent='Đang có '+n.toLocaleString('vi-VN')+' người xem 4 đứa AI cãi nhau và cười như ngộ đạo'};
   s.onclose=s.onerror=lost;
 })()}
 }</script></body></html>
